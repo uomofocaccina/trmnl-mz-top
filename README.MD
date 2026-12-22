@@ -1,4 +1,5 @@
-Script di scraper per leggere la home di MZ e farla vedere sulla Recipes di TRMML
+Script di scraper per leggere la home di Macchina Zero (https://macchinazero.com) e farla vedere come Recipes di TRMML
+
 Letto e imparato da qui:
 https://help.trmnl.com/en/articles/9510536-private-plugins
 

@@ -1,0 +1,28 @@
+<div class="layout">
+  <div class="columns" data-overflow-cols="2" data-overflow-counter="true">
+    <div class="column">
+      {% for s in stories %}
+        <div class="item">
+          <div class="meta">
+            <span class="index">{{ s.rank }}</span>
+          </div>
+          <div class="content">
+            <span class="title title--small clamp--2">{{ s.title }}</span>
+            {% if s.excerpt %}
+              <span class="description clamp--2">{{ s.excerpt | truncate: 60 }}</span>
+            {% endif %}
+            <div class="flex gap--xsmall">
+              <span class="label label--small label--underline">▲ {{ s.score }} {{ s.author }} · {{ s.posted_local }}</span>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="title_bar">
+  <img class="image" src="https://macchinazero.com/static/rss.png">
+  <span class="title">{{ trmnl.plugin_settings.instance_name }}</span>
+  <span class="instance">News &amp; discussion from Italy - {% if stale %}dati non aggiornati · {% endif %}{{ updated_at | date: "%d/%m/%Y %H:%M" }}</span>
+</div>

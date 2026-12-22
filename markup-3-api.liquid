@@ -1,0 +1,35 @@
+{% assign per_col = 3 %}
+
+<div class="layout">
+  <div class="columns">
+    {% for col in (0..1) %}
+      {% assign start = col | times: per_col %}
+      <div class="column">
+        <div class="list">
+          {% for s in stories limit: per_col offset: start %}
+            <div class="item">
+              <div class="meta">
+                <span class="index">{{ s.rank }}</span>
+              </div>
+              <div class="content">
+                <span class="title title--small clamp--2">{{ s.title }}</span>
+                {% if s.excerpt %}
+                  <span class="description clamp--2">{{ s.excerpt }}</span>
+                {% endif %}
+                <div class="flex gap--xsmall">
+                  <span class="label label--small label--underline">{{ s.author }} · {{ s.posted_local }}</span>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="title_bar">
+  <img class="image" src="https://macchinazero.com/static/rss.png">
+  <span class="title">{{ trmnl.plugin_settings.instance_name }}</span>
+  <span class="instance">News &amp; discussion from Italy - {% if stale %}dati non aggiornati · {% endif %}{{ updated_local }}</span>
+</div>

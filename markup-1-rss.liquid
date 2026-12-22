@@ -1,0 +1,19 @@
+<div class="layout layout--col gap--space-between">
+  <div class="flex flex--col gap--small">
+    {% for s in stories limit: 8 %}
+      <div class="item">
+        <div class="meta"><span class="index">{{ s.rank }}</span></div>
+        <div class="content">
+          <span class="title title--small clamp--1">{{ s.title }}</span>
+          <span class="label label--small">
+            ▲ {{ s.score }} · {{ s.comments }} commenti · {{ s.author }} · {{ s.age }}{% if s.domain %} · {{ s.domain }}{% endif %}
+          </span>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="title_bar">
+  <span class="title">Macchina Zero · Top</span>
+  <span class="instance">{{ updated_at | date: "%H:%M" }}</span>
+</div>

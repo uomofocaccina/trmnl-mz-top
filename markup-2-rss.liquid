@@ -1,0 +1,34 @@
+{% assign items = rss.channel.item %}
+{% assign per_col = 7 %}
+
+<div class="layout">
+  <div class="columns">
+    {% for col in (0..1) %}
+      {% assign start = col | times: per_col %}
+      <div class="column">
+        <div class="list">
+          {% for ciclo in items limit: per_col offset: start %}
+            <div class="item">
+              <div class="meta">
+                <span class="index">{{ start | plus: forloop.index }}</span>
+              </div>
+              <div class="content">
+                <span class="title title--small clamp--2">{{ ciclo.title }}</span>
+                <span class="description clamp--1">{{ ciclo.description | strip_html | strip_newlines | truncate: 60 }}</span>
+                <div class="flex gap--xsmall">
+                  <span class="label label--small label--underline">{{ ciclo.creator }} · {{ ciclo.pubDate | date: "%d/%m %H:%M" }}</span>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="title_bar">
+  <img class="image" src="https://macchinazero.com/static/rss.png">
+  <span class="title">{{ trmnl.plugin_settings.instance_name }}</span>
+  <span class="instance">News &amp; discussion from Italy</span>
+</div>
