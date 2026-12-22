@@ -98,8 +98,7 @@ const send = (res, code, obj) => {
 
 if (process.env.NO_SERVER !== "1") {
   http.createServer(async (req, res) => {
-    const url = new URL(req.url, "http://x");
-    if (url.pathname !== "/top.json") return void res.writeHead(404).end();
+    if (req.url.split("?")[0] !== "/top.json") return void res.writeHead(404).end();
     try {
       if (!cache.data || Date.now() - cache.at > CACHE_MS) cache = { at: Date.now(), data: await scrape() };
       send(res, 200, cache.data);
